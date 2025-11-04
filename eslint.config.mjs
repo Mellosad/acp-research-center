@@ -1,18 +1,15 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+// eslint.config.js
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
-]);
+const nextConfig = require('@next/eslint-plugin-next');
 
-export default eslintConfig;
+export default [
+  ...nextConfig.configs.recommended,
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    rules: {
+      // 커스텀 규칙
+    },
+  },
+];
